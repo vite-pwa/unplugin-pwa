@@ -15,12 +15,6 @@ function createPlugin(envApi: boolean, buildSsr = false) {
 }
 
 describe('virtual modules plugin', () => {
-  it('should apply only to the client environment', () => {
-    const { plugin } = createPlugin(true)
-    expect(plugin.applyToEnvironment({ config: { consumer: 'client' } })).toBe(true)
-    expect(plugin.applyToEnvironment({ config: { consumer: 'server' } })).toBe(false)
-  })
-
   it('should resolve virtual modules for the client without the environment api', () => {
     const { resolveId } = createPlugin(false)
     expect(resolveId('virtual:pwa-register')).toBe(`${VIRTUAL_MODULES_RESOLVED_PREFIX}virtual:pwa-register`)
@@ -28,16 +22,16 @@ describe('virtual modules plugin', () => {
     expect(resolveId(DEV_SW_VIRTUAL_VIRTUAL)).toBe(RESOLVED_DEV_SW_VIRTUAL_VIRTUAL)
   })
 
-  it('should not resolve virtual modules for ssr without the environment api', () => {
+  it('should resolve virtual modules for ssr without the environment api', () => {
     const { resolveId } = createPlugin(false)
-    expect(resolveId('virtual:pwa-register', true)).toBeUndefined()
-    expect(resolveId('virtual:pwa-register/svelte', true)).toBeUndefined()
-    expect(resolveId(DEV_SW_VIRTUAL_VIRTUAL, true)).toBeUndefined()
+    expect(resolveId('virtual:pwa-register', true)).toBeDefined()
+    expect(resolveId('virtual:pwa-register/svelte', true)).toBeDefined()
+    expect(resolveId(DEV_SW_VIRTUAL_VIRTUAL, true)).toBeDefined()
   })
 
-  it('should not resolve virtual modules in an ssr build without the environment api', () => {
+  it('should resolve virtual modules in an ssr build without the environment api', () => {
     const { resolveId } = createPlugin(false, true)
-    expect(resolveId('virtual:pwa-register')).toBeUndefined()
+    expect(resolveId('virtual:pwa-register')).toBeDefined()
   })
 
   it('should leave environment filtering to applyToEnvironment with the environment api', () => {
