@@ -107,7 +107,8 @@
     "@unplugin-pwa/inspector": "workspace:*",
     "@vite-pwa/workbox-build": "catalog:pwa",
     "@vite-pwa/workbox-swkit": "catalog:pwa",
-    "@vite-pwa/workbox-window": "catalog:pwa"
+    "@vite-pwa/workbox-window": "catalog:pwa",
+    "sirv": "catalog:utils"
   },
   "devDependencies": {
     "@types/react": "catalog:react",

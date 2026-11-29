@@ -44,7 +44,7 @@ export function InspectorPlugin<
             const host = `${ctx.viteConfig.server.https ? 'http' : 'http'}://${ctx.viteConfig.server.https}`
           }
         } */
-        const inspectorDist = resolveInspectorDist()
+        const inspectorDist = resolveInspectorDist(import.meta.url)
         if (inspectorDist) {
           // since the SW is "static" there is no way to bypass the navigation fallback,
           // and so we need to disable it
