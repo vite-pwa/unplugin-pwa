@@ -69,7 +69,7 @@ export interface PWAAssetsOptions {
    * **WARNING**: You can use only one image in the configuration file.
    *
    * @default false
-   * @see https://vite-pwa-org.netlify.app/assets-generator/cli.html#configurations
+   * @see https://unplugin-pwa.netlify.app/assets-generator/cli.html#configurations
    */
   config?: string | boolean
   /**
@@ -97,8 +97,8 @@ export interface PWAAssetsOptions {
    *
    * If the `config` option is enabled, this option will be ignored.
    *
-   * @see https://vite-pwa-org.netlify.app/assets-generator/#preset-minimal-2023
-   * @see https://vite-pwa-org.netlify.app/assets-generator/#preset-minimal
+   * @see https://unplugin-pwa.netlify.app/assets-generator/#preset-minimal-2023
+   * @see https://unplugin-pwa.netlify.app/assets-generator/#preset-minimal
    * @default '2023'
    */
   htmlPreset?: HtmlLinkPreset
