@@ -135,6 +135,7 @@
     }
   },
   "dependencies": {
+    "@types/trusted-types": "catalog:types",
     "@vite-pwa/workbox-build": "catalog:pwa",
     "@vite-pwa/workbox-window": "catalog:pwa",
     "hookable": "catalog:utils"
