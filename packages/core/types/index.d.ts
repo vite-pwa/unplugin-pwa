@@ -1,6 +1,6 @@
-import type { TrustedScriptURL } from 'trusted-types/lib'
+import type { TrustedScriptURL } from 'trusted-types/lib/index.js'
 
-export type { TrustedScriptURL } from 'trusted-types/lib'
+export type { TrustedScriptURL } from 'trusted-types/lib/index.js'
 
 /**
  * A function that returns the service worker trusted script url.
