@@ -3,16 +3,18 @@ import { dirname, resolve } from 'node:path'
 
 /**
  * Locate the built-in inspector folder.
+ *
+ * @param base Module URL or file path to resolve `@unplugin-pwa/inspector` from.
  */
-export function resolveInspectorDist(): string | undefined {
+export function resolveInspectorDist(base: string | URL = import.meta.url): string | undefined {
   let inspectorJSON: string | undefined
 
   try {
-    inspectorJSON = findPackageJSON('@unplugin-pwa/inspector', import.meta.url)
+    inspectorJSON = findPackageJSON('@unplugin-pwa/inspector', base)
   }
   catch {
     try {
-      inspectorJSON = createRequire(import.meta.url).resolve('@unplugin-pwa/inspector/package.json')
+      inspectorJSON = createRequire(base).resolve('@unplugin-pwa/inspector/package.json')
     }
     catch {}
   }

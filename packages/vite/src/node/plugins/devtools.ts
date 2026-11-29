@@ -60,7 +60,7 @@ export function DevtoolsPlugin<
           return
         }
 
-        const inspectorDist = resolveInspectorDist()
+        const inspectorDist = resolveInspectorDist(import.meta.url)
 
         if (!inspectorDist) {
           return

@@ -1,5 +1,8 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import * as nodeModule from 'node:module'
+import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { resolveInspectorDist } from '../src/resolve-inspector-dist'
 
@@ -69,5 +72,48 @@ describe('resolveInspectorDist', () => {
     const result = resolveInspectorDist()
 
     expect(result).toBeUndefined()
+  })
+
+  it.each([false, true])('resolves @unplugin-pwa/inspector from a caller directory (fallback=%s)', async (fallback) => {
+    const actual = await vi.importActual<typeof import('node:module')>('node:module')
+    const root = await mkdtemp(resolve(tmpdir(), 'unplugin-pwa-resolve-'))
+    try {
+      const caller = resolve(root, 'caller/plugin.mjs')
+      const unrelated = resolve(root, 'core/index.mjs')
+      const inspector = resolve(root, 'caller/node_modules/@unplugin-pwa/inspector')
+      await mkdir(resolve(inspector, 'dist'), { recursive: true })
+      await mkdir(dirname(unrelated), { recursive: true })
+      await writeFile(caller, '')
+      await writeFile(unrelated, '')
+      await writeFile(resolve(inspector, 'package.json'), JSON.stringify({
+        name: '@unplugin-pwa/inspector',
+        exports: { './package.json': './package.json' },
+      }))
+
+      vi.mocked(nodeModule.findPackageJSON).mockImplementation(
+        fallback
+          ? () => { throw new Error('Not found') }
+          : actual.findPackageJSON,
+      )
+      vi.mocked(nodeModule.createRequire).mockImplementation(actual.createRequire)
+
+      expect(resolveInspectorDist(pathToFileURL(unrelated))).toBeUndefined()
+
+      vi.mocked(nodeModule.createRequire).mockClear()
+
+      expect(resolveInspectorDist(pathToFileURL(caller))).toBe(resolve(inspector, 'dist'))
+      expect(resolveInspectorDist(pathToFileURL(caller).href)).toBe(resolve(inspector, 'dist'))
+
+      if (fallback) {
+        expect(nodeModule.createRequire).toHaveBeenCalledWith(pathToFileURL(caller))
+        expect(nodeModule.createRequire).toHaveBeenCalledWith(pathToFileURL(caller).href)
+      }
+      else {
+        expect(nodeModule.createRequire).not.toHaveBeenCalled()
+      }
+    }
+    finally {
+      await rm(root, { recursive: true, force: true })
+    }
   })
 })
