@@ -32,6 +32,9 @@
   "exports": {
     ".": "./dist/node/index.mjs",
     "./legacy": "./dist/node/legacy.mjs",
+    "./vite-ssg": "./dist/node/vite-ssg/index.mjs",
+    "./vite-ssg/legacy": "./dist/node/vite-ssg/legacy.mjs",
+    "./vite-ssg/api": "./dist/node/vite-ssg/api.mjs",
     "./inject-manifest-hook": "./dist/node/inject-manifest-hook.mjs",
     "./generate-virtual-module": "./dist/node/generate-virtual-module.mjs",
     "./helpers": "./dist/node/helpers.mjs",

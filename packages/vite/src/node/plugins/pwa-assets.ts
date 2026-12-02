@@ -114,12 +114,14 @@ async function transformIndexHtmlHandler(
   ctx: VitePWAPluginContext<any, any, any>,
 ): Promise<string> {
   // dev: color-theme and icon links injected using createWSResponseHandler
-  if (ctx.devEnvironment && ctx.resolvedOptions.devOptions?.enabled)
+  if (ctx.devEnvironment && ctx.resolvedOptions.devOptions?.enabled) {
     return html
+  }
 
   const pwaAssetsGenerator = await ctx.pwaAssetsGenerator
-  if (!pwaAssetsGenerator)
+  if (!pwaAssetsGenerator) {
     return html
+  }
 
   return pwaAssetsGenerator.transformIndexHtml(html)
 }

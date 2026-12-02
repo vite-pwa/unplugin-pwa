@@ -22,6 +22,12 @@ export default defineConfig([{
       'node/config/*': ['./src/node/config/*.ts'],
       'node/dev/*': ['./src/node/dev/*.ts'],
       'node/plugins/*': ['./src/node/plugins/*.ts'],
+      'node/vite-ssg/*': [
+        './src/node/vite-ssg/*.ts',
+        '!./src/node/vite-ssg/context.ts',
+        '!./src/node/vite-ssg/internal.ts',
+        '!./src/node/vite-ssg/vite-ssg.ts',
+      ],
     },
   ],
   platform: 'node',
