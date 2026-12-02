@@ -3,7 +3,6 @@ import type { SWType } from '@vite-pwa/workbox-build/types'
 import type { PluginOption } from 'vite'
 import { BuildPwaAssetsPlugin } from './plugins/build-pwa-assets'
 import { BuildRegisterSWPlugin } from './plugins/build-register-sw'
-import { BuildSWPlugin } from './plugins/build-sw'
 import { DevPlugin } from './plugins/dev'
 import { DevMiddlewarePlugin } from './plugins/dev-middleware'
 import { DevAssetsMiddlewarePlugin } from './plugins/dev-pwa-assets-middleware'
@@ -45,7 +44,6 @@ export function ViteSSGPWA<
     AssetsPlugin(ctx),
     BuildRegisterSWPlugin(ctx),
     BuildPwaAssetsPlugin(ctx),
-    BuildSWPlugin(ctx),
     InspectorPlugin(ctx),
     DevtoolsPlugin(ctx),
   ]
