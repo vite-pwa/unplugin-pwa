@@ -70,7 +70,7 @@ export async function cleanupDistFiles(cwd: string, patterns: string | string[])
 }
 
 export async function cleanupJSTypes(cwd: string) {
-  await cleanupDistFiles(cwd, ['**/types.{js,mjs}'])
+  await cleanupDistFiles(cwd, ['**/types.{js,mjs}', '**/vite-ssg-types.{js,mjs}'])
 }
 
 export async function cleanupDualJSTypes(cwd: string) {
