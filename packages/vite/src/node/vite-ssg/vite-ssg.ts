@@ -28,6 +28,8 @@ export function ViteSSGPlugin<
         return
       }
 
+      ctx.viteConfig = config
+
       try {
         await preparePWAContextDefaults(true, config, ctx)
       }
