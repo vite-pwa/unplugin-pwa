@@ -1,7 +1,6 @@
 import type { PWAPluginContext } from './context-types'
 import { FILE_SW_REGISTER } from './constants'
 import { isDualServiceWorker } from './dual-sw-utilities'
-import { generateRegisterSW } from './generate-register-sw'
 
 /**
  * Creates the `registerSW.js` script to be added to the HTML entry point.
@@ -21,8 +20,10 @@ export async function createGenerateRegisterSW(
     ? ' type="module"'
     : ''
 
-  if (ctx.resolvedOptions.injectRegister === 'inline') {
-    return `<script id="unplugin-pwa:inline-sw"${options}>${await generateRegisterSW(ctx)}</script>`
+  // registerSW.js in dev server is always injected by the websocket client
+  if (ctx.resolvedOptions.injectRegister === 'inline' && !ctx.devEnvironment) {
+    const code = await ctx.customPwaAssetResolver('register-sw')
+    return `<script id="unplugin-pwa:inline-sw"${options}>${code}</script>`
   }
 
   if (ctx.resolvedOptions.injectRegister === 'script' || ctx.resolvedOptions.injectRegister === 'script-defer') {

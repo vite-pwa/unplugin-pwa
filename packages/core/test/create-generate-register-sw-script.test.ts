@@ -16,6 +16,11 @@ function createCtx(resolvedOptions: Record<string, any> = {}): any {
       generateSW: {},
       ...resolvedOptions,
     },
+    customPwaAssetResolver: async (assetName: string) => {
+      if (assetName === 'register-sw') {
+        return 'REGISTER_CODE'
+      }
+    },
   }
 }
 
@@ -35,7 +40,6 @@ describe('createGenerateRegisterSW', () => {
     expect(await createGenerateRegisterSW(ctx, false)).toBe(
       '<script id="unplugin-pwa:inline-sw">REGISTER_CODE</script>',
     )
-    expect(generateRegisterSW).toHaveBeenCalledWith(ctx)
   })
 
   it('script: references registerSW.js under buildBase in build', async () => {

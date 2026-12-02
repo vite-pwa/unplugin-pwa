@@ -4,14 +4,13 @@ import type { Plugin } from 'vite'
 import type { ViteBundler, VitePWAPluginContext } from '../vite-context'
 import type { ViteSSGPWAAPI } from './api'
 import { preparePWAContextDefaults } from '../helpers'
-
 import { getViteSSGPWAApi } from './api'
 
 export function ViteSSGPlugin<
   UserStrategy extends VitePWAStrategy,
   T extends SWType,
 >(ctx: VitePWAPluginContext<ViteBundler, UserStrategy, T>): Plugin {
-  return {
+  return <Plugin>{
     name: 'unplugin-pwa:vite-ssg',
     enforce: 'pre',
     sharedDuringBuild: true,
