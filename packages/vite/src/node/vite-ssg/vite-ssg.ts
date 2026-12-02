@@ -2,7 +2,10 @@ import type { VitePWAStrategy } from '@unplugin-pwa/core'
 import type { SWType } from '@vite-pwa/workbox-build/types'
 import type { Plugin } from 'vite'
 import type { ViteBundler, VitePWAPluginContext } from '../vite-context'
+import type { ViteSSGPWAAPI } from './api'
 import { preparePWAContextDefaults } from '../helpers'
+
+import { getViteSSGPWAApi } from './api'
 
 export function ViteSSGPlugin<
   UserStrategy extends VitePWAStrategy,
@@ -35,5 +38,10 @@ export function ViteSSGPlugin<
 
       await ctx.hooks.callHook('context:ready')
     },
+    api: {
+      generate: async () => {
+        await getViteSSGPWAApi()?.generate()
+      },
+    } satisfies ViteSSGPWAAPI,
   }
 }
