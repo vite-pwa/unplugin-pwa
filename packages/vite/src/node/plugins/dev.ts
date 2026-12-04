@@ -281,7 +281,7 @@ function createWSResponseHandler(
           module: isDualServiceWorker(ctx),
           mode: ctx.resolvedOptions.injectRegister,
           scope,
-          inlinePath: `${base}${ctx.dev.options.swName}`,
+          inlinePath: `${base}${ctx.dev.options.swNames.name}`,
           registerPath: `${base}${FILE_SW_REGISTER}`,
           swType: ctx.resolvedOptions.devOptions?.type,
         },
