@@ -7,7 +7,6 @@ import { exactRegex } from '@rolldown/pluginutils'
 import {
   DEV_READY_NAME,
   DEV_REGISTER_SW_NAME,
-  DEV_SW_NAME,
   DEV_SW_VIRTUAL,
   DEV_SW_VIRTUAL_VIRTUAL,
   DEV_SWITCHER_NAME,
@@ -282,8 +281,7 @@ function createWSResponseHandler(
           module: isDualServiceWorker(ctx),
           mode: ctx.resolvedOptions.injectRegister,
           scope,
-          // todo: check this, it is wrong
-          inlinePath: `${base}${DEV_SW_NAME}`,
+          inlinePath: `${base}${ctx.dev.options.swName}`,
           registerPath: `${base}${FILE_SW_REGISTER}`,
           swType: ctx.resolvedOptions.devOptions?.type,
         },
@@ -323,7 +321,6 @@ function createSwitchServiceWorkerResponseHandler(
     }
     else if (injectRegister === 'inline') {
       internalDevOptions.registerSWGenerated = false
-      additionalInvalidation.push(`${ctx.base}${FILE_SW_REGISTER}`)
     }
     else if (injectRegister === 'script' || injectRegister === 'script-defer') {
       internalDevOptions.registerSWGenerated = false
