@@ -22,6 +22,21 @@ export function VirtualModulesPlugin<
     name: 'unplugin-pwa:virtual-modules',
     enforce: 'pre',
     sharedDuringBuild: true,
+    async buildStart() {
+      // the dev server generates the modules on request and regenerates them when the
+      // service worker changes
+      if (ctx.devEnvironment || ctx.resolvedOptions.disable) {
+        return
+      }
+
+      // Generate every virtual module once, before the build starts loading modules: a
+      // nested build started from `load` shares the event loop with the busy host build,
+      // and its callbacks wait behind the host ones (seconds instead of milliseconds).
+      // A module that fails here is generated again, and its error reported, when loaded.
+      await Promise.all(VIRTUAL_MODULES.map(
+        id => generateVirtualModule(ctx, VIRTUAL_MODULES_MAP[id]).catch(() => {}),
+      ))
+    },
     resolveId: {
       filter: { id: [prefixRegex('virtual:pwa-register'), exactRegex(DEV_SW_VIRTUAL_VIRTUAL)] },
       handler(id) {
