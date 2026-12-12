@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { buildPwaAsset } from '../src/build-pwa-asset'
 
 function createMockContext(mode: string, devEnvironment: boolean): any {
@@ -103,4 +103,31 @@ describe('build-pwa-asset: dependency resolution', () => {
     expect(result).toMatch(/from\s*["']vue["']/)
     expect(result).not.toContain('__bundled_vue__')
   })
+})
+
+describe('build-pwa-asset: bundler timings', () => {
+  it('should not report the timings of the nested build', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    onTestFinished(() => warn.mockRestore())
+
+    await buildPwaAsset(
+      `export { registerSW } from './register.js'`,
+      createMockContext('production', false),
+      {
+        resolveId(id) {
+          return id === './register.js' ? id : undefined
+        },
+        async load(id) {
+          if (id === './register.js') {
+            // a busy host build keeps the nested build callbacks waiting: rolldown only
+            // reports builds longer than 3s
+            await new Promise(resolve => setTimeout(resolve, 3_100))
+            return 'export function registerSW() {}'
+          }
+        },
+      },
+    )
+
+    expect(warn.mock.calls.flat().join('\n')).not.toContain('PLUGIN_TIMINGS')
+  }, 10_000)
 })
