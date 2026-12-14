@@ -163,6 +163,14 @@ async function buildPwaAssetWithRolldown(
     platform: 'browser',
     treeshake: true,
     logLevel: 'warn',
+    checks: {
+      // This build runs inside a hook of the host build and shares its event loop, so its
+      // callbacks mostly wait behind the host ones: the [PLUGIN_TIMINGS] report would blame
+      // this build for the host's work, and users cannot configure it.
+      // Every rolldown 1.x accepts `pluginTimings`; 1.2.10+ also reads it as the deprecated
+      // alias of `bundlerTimings`, which older versions reject as an invalid option.
+      pluginTimings: false,
+    },
     plugins,
     transform: {
       define,
