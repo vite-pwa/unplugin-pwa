@@ -5,7 +5,6 @@ import type { ViteBundler, VitePWAPluginContext } from '../vite-context'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { generateWebManifest } from '@unplugin-pwa/core/generate-web-manifest'
-import { errStyle } from '@vite-pwa/workbox-build/utils/colors'
 import { normalizePath } from '@vite-pwa/workbox-build/utils/resolve-sw-names'
 import { prepareSwBuild } from '../dev/prepare-sw-build'
 
@@ -31,13 +30,6 @@ export function DevMiddlewarePlugin<
         server.middlewares.use(name, async (_, res) => {
           const pwaAssetsGenerator = await ctx.pwaAssetsGenerator
           pwaAssetsGenerator?.injectManifestIcons()
-          if (ctx.resolvedOptions.manifest && !ctx.resolvedOptions.manifest.theme_color) {
-            console.warn([
-              '',
-              `${errStyle('cyan', `PWA v${ctx.version}`)}`,
-              `${errStyle('yellow', 'WARNING: "theme_color" is missing from the web manifest, your application will not be able to be installed')}`,
-            ].join('\n'))
-          }
           res.statusCode = 200
           res.setHeader('Content-Type', 'application/manifest+json')
           res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
