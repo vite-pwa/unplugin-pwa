@@ -37,14 +37,16 @@ describe('resolveInspectorDist', () => {
     expect(nodeModule.createRequire).not.toHaveBeenCalled()
   })
 
-  it('falls back to createRequire if findPackageJSON throws an error', () => {
+  it.each<[string, typeof nodeModule.findPackageJSON | undefined]>([
+    ['throws', () => { throw new Error('Not found') }],
+    ['returns undefined', () => undefined],
+    ['is unavailable', undefined],
+  ])('falls back to createRequire if findPackageJSON %s', (_scenario, findPackageJSON) => {
     const mockPackagePath = '/mocked/fallback/@unplugin-pwa/inspector/package.json'
     const mockResolve = vi.fn().mockReturnValue(mockPackagePath)
 
-    // Force the first attempt to fail
-    vi.mocked(nodeModule.findPackageJSON).mockImplementation(() => {
-      throw new Error('Not found')
-    })
+    const runtime: { findPackageJSON: unknown } = nodeModule
+    vi.spyOn(runtime, 'findPackageJSON', 'get').mockReturnValue(findPackageJSON)
 
     // Setup the fallback
     vi.mocked(nodeModule.createRequire).mockReturnValue({
