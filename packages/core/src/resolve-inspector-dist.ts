@@ -1,4 +1,4 @@
-import { createRequire, findPackageJSON } from 'node:module'
+import * as nodeModule from 'node:module'
 import { dirname, resolve } from 'node:path'
 
 /**
@@ -10,11 +10,14 @@ export function resolveInspectorDist(base: string | URL = import.meta.url): stri
   let inspectorJSON: string | undefined
 
   try {
-    inspectorJSON = findPackageJSON('@unplugin-pwa/inspector', base)
+    // Bun does not expose findPackageJSON as a named export.
+    inspectorJSON = nodeModule.findPackageJSON?.('@unplugin-pwa/inspector', base)
   }
-  catch {
+  catch {}
+
+  if (!inspectorJSON) {
     try {
-      inspectorJSON = createRequire(base).resolve('@unplugin-pwa/inspector/package.json')
+      inspectorJSON = nodeModule.createRequire(base).resolve('@unplugin-pwa/inspector/package.json')
     }
     catch {}
   }
