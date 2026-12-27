@@ -23,11 +23,9 @@ export type BuildSWType<B extends Bundler, T extends SWType> = B extends 'vite'
   ? import('@vite-pwa/workbox-build/build/vite/types').BuildServiceWorkerOptions<T>
   : B extends 'vite-legacy'
     ? import('@vite-pwa/workbox-build/build/vite/legacy-types').LegacyBuildServiceWorkerOptions<T>
-    : B extends 'rolldown'
-      ? import('@vite-pwa/workbox-build/build/rolldown/types').BuildServiceWorkerOptions<T>
-      : B extends 'rsbuild'
-        ? import('@vite-pwa/workbox-build/build/rsbuild/types').BuildServiceWorkerOptions<T>
-        : import('@vite-pwa/workbox-build/build/rolldown/types').BuildServiceWorkerOptions<T>
+    : B extends 'rsbuild'
+      ? import('@vite-pwa/workbox-build/build/rsbuild/types').BuildServiceWorkerOptions<T>
+      : import('@vite-pwa/workbox-build/build/rolldown/types').BuildServiceWorkerOptions<T>
 
 export type ExtractStrategy<UserStrategy extends VitePWAStrategy> = UserStrategy extends 'generateSW'
   ? 'generate-sw'
