@@ -234,14 +234,14 @@ catalogs:
       specifier: ^2.0.0
       version: 2.0.0
     '@vite-pwa/workbox-build':
-      specifier: ^8.0.15
-      version: 8.0.15
+      specifier: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149
+      version: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149
     '@vite-pwa/workbox-swkit':
-      specifier: ^8.0.15
-      version: 8.0.15
+      specifier: https://pkg.pr.new/@vite-pwa/workbox-swkit@eeca149
+      version: https://pkg.pr.new/@vite-pwa/workbox-swkit@eeca149
     '@vite-pwa/workbox-window':
-      specifier: ^8.0.15
-      version: 8.0.15
+      specifier: https://pkg.pr.new/@vite-pwa/workbox-window@eeca149
+      version: https://pkg.pr.new/@vite-pwa/workbox-window@eeca149
   react:
     '@types/react':
       specifier: ^19.3.3
@@ -451,7 +451,7 @@ importers:
         version: link:../../packages/vite
       '@vite-pwa/workbox-build':
         specifier: catalog:pwa
-        version: 8.0.15(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
+        version: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
       lodash-es:
         specifier: catalog:test
         version: 4.18.1
@@ -487,7 +487,7 @@ importers:
         version: link:../../packages/vite
       '@vite-pwa/workbox-build':
         specifier: catalog:pwa
-        version: 8.0.15(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@6.4.3)
+        version: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@6.4.3)
       magic-string:
         specifier: catalog:utils
         version: 1.4.5
@@ -538,7 +538,7 @@ importers:
         version: link:../../packages/vite
       '@vite-pwa/workbox-build':
         specifier: catalog:pwa
-        version: 8.0.15(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
+        version: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
       '@vitejs/devtools':
         specifier: catalog:inspector
         version: 0.7.6(@devframes/json-render@1.0.0)(crossws@0.4.17)(srvx@1.0.8)(vite@8.4.5)
@@ -562,10 +562,10 @@ importers:
         version: 2.0.7
       '@vite-pwa/workbox-build':
         specifier: catalog:pwa
-        version: 8.0.15(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
+        version: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
       '@vite-pwa/workbox-window':
         specifier: catalog:pwa
-        version: 8.0.15
+        version: https://pkg.pr.new/@vite-pwa/workbox-window@eeca149
       hookable:
         specifier: catalog:utils
         version: 6.1.2
@@ -664,7 +664,7 @@ importers:
         version: link:../vite
       '@vite-pwa/workbox-build':
         specifier: catalog:pwa
-        version: 8.0.15(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
+        version: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
       tinyglobby:
         specifier: catalog:utils
         version: 0.2.17
@@ -685,13 +685,13 @@ importers:
         version: link:../inspector
       '@vite-pwa/workbox-build':
         specifier: catalog:pwa
-        version: 8.0.15(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
+        version: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)
       '@vite-pwa/workbox-swkit':
         specifier: catalog:pwa
-        version: 8.0.15
+        version: https://pkg.pr.new/@vite-pwa/workbox-swkit@eeca149
       '@vite-pwa/workbox-window':
         specifier: catalog:pwa
-        version: 8.0.15
+        version: https://pkg.pr.new/@vite-pwa/workbox-window@eeca149
       magicast:
         specifier: ^0.5.0
         version: 0.5.5
@@ -2551,16 +2551,20 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  '@vite-pwa/workbox-build@8.0.15':
-    resolution: {integrity: sha512-4CjOeJ8RjHokAAss20ilrjDXlA3mFgKEXY1YEp2jCWJ81ebakZx8fpwY0TUHwe4GCHTHdeobyB8ACseLL6RtDA==}
+  '@vite-pwa/workbox-build@https://pkg.pr.new/@vite-pwa/workbox-build@eeca149':
+    resolution: {integrity: sha512-320xS+Kwjf9aWSb89qB0G0kgYLOZKaJYcb/kAlYmAHQDp5fUWwiR/viQAbW8vkLc0x6V+lXRPe7uK4YxuKnR5A==, tarball: https://pkg.pr.new/@vite-pwa/workbox-build@eeca149}
+    version: 8.0.15
     engines: {node: '>=22.14.0'}
     peerDependencies:
+      '@rsbuild/core': ^2.2.10
       '@rspack/core': ^1.0.0 || ^2.0.0
       magicast: ^0.5.0
       rolldown: ~1.5.0
       vite: ^3.1.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
       webpack: ^5.91.0
     peerDependenciesMeta:
+      '@rsbuild/core':
+        optional: true
       '@rspack/core':
         optional: true
       magicast:
@@ -2572,11 +2576,21 @@ packages:
       webpack:
         optional: true
 
-  '@vite-pwa/workbox-swkit@8.0.15':
-    resolution: {integrity: sha512-AunMF5+ye+tMiqTqektZcSHPcV0MXw7VeY/xXOiQ54fNxSWg17USW4BY8aj16Xxlz24QBIHl759xxLhkY1K/aA==}
+  '@vite-pwa/workbox-swkit@https://pkg.pr.new/@vite-pwa/workbox-swkit@eeca149':
+    resolution: {integrity: sha512-CF17aTCpkpzogf78e84yOX/+IAhulds+Z2n4a2MWHiRbpcJ7lBRqw/dg5e2ctL9sZaydtssGj5vXHMS8GuI8AQ==, tarball: https://pkg.pr.new/@vite-pwa/workbox-swkit@eeca149}
+    version: 8.0.15
 
-  '@vite-pwa/workbox-window@8.0.15':
-    resolution: {integrity: sha512-iA3z/yl3Jp1EXKmeLEg/KjyTdm6ZQZEM7YTI72lQv4ImuDlz7cGUu06Kafm7Un3/Pggci+RMrVwGZxoq9jkm4g==}
+  '@vite-pwa/workbox-swkit@https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-swkit@eeca149':
+    resolution: {integrity: sha512-CF17aTCpkpzogf78e84yOX/+IAhulds+Z2n4a2MWHiRbpcJ7lBRqw/dg5e2ctL9sZaydtssGj5vXHMS8GuI8AQ==, tarball: https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-swkit@eeca149}
+    version: 8.0.15
+
+  '@vite-pwa/workbox-window@https://pkg.pr.new/@vite-pwa/workbox-window@eeca149':
+    resolution: {integrity: sha512-/AqmoBqm2BRl7uibbANiCPnEv04MHcOYW0wyjIyrFPkod9zqwvmx9RYDJVNax1Zyb7owNuA/Cllmp/u1IhsdKA==, tarball: https://pkg.pr.new/@vite-pwa/workbox-window@eeca149}
+    version: 8.0.15
+
+  '@vite-pwa/workbox-window@https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-window@eeca149':
+    resolution: {integrity: sha512-/AqmoBqm2BRl7uibbANiCPnEv04MHcOYW0wyjIyrFPkod9zqwvmx9RYDJVNax1Zyb7owNuA/Cllmp/u1IhsdKA==, tarball: https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-window@eeca149}
+    version: 8.0.15
 
   '@vitejs/devtools-kit@0.7.6':
     resolution: {integrity: sha512-VtnTo296ypQyksFcPgrUyDDxh/SuAa/18uWEitbODcJIu5eilMFQyaSzsLKgp0HQPsxo/Kfzbfl5gowNGfjwqQ==}
@@ -4255,10 +4269,6 @@ packages:
     resolution: {integrity: sha512-7PiHtLll5LdnKIMw100I+8xJXR5gW2QwWYkT6iJva0bXitZKa/XMrSbdmg3r2Xnaidz9Qumd0VPaMrZlF9V9sA==}
     engines: {node: '>=0.4.0'}
 
-  proper-tags@2.0.2:
-    resolution: {integrity: sha512-rpgQb3JC9uWAogm9J3G6heeg7n/Gq82GZKaFt080JPVbydKvGW6ECj9Ui1a6taTFv9Oa+dq9GMhHeOJyxxaURA==}
-    engines: {node: '>=12.0.0'}
-
   proxy-from-env@1.1.0:
     resolution: {integrity: sha512-D+zkORCbA9f1tdWRK0RaCR3GPv50cMxcrz4X8k5LTSUD1Dkw47mKJEZQNunItRTkWwgtaUSo1RVFRIG9ZXiFYg==}
 
@@ -4380,8 +4390,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  serialize-javascript@7.1.4:
-    resolution: {integrity: sha512-FqlEuoTq/zRmA4Lg6aOqyH3lCHbUtCB0bmHCeFniX2GBdDqMJM3FwdvEhlE5Pim1dlt2FfBdVPmUNNiGhhKqpw==}
+  serialize-javascript@7.1.6:
+    resolution: {integrity: sha512-ig+UqQwIFgDLXrhdgJBMEvLQ7SwEDlIy7gOdt/7hhqzivcYAbh/VuAtImD0RjEr5UMO2/elTYnurrdMvZOWhRA==}
     engines: {node: '>=20.0.0'}
 
   seroval-plugins@1.6.12:
@@ -4727,8 +4737,8 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  valibot@1.5.0:
-    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -6611,16 +6621,15 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@vite-pwa/workbox-build@8.0.15(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@6.4.3)':
+  '@vite-pwa/workbox-build@https://pkg.pr.new/@vite-pwa/workbox-build@eeca149(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@6.4.3)':
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      '@vite-pwa/workbox-swkit': 8.0.15
-      '@vite-pwa/workbox-window': 8.0.15
+      '@vite-pwa/workbox-swkit': https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-swkit@eeca149
+      '@vite-pwa/workbox-window': https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-window@eeca149
       magic-string: 1.4.5
-      proper-tags: 2.0.2
-      serialize-javascript: 7.1.4
+      serialize-javascript: 7.1.6
       tinyglobby: 0.2.17
-      valibot: 1.5.0(typescript@6.0.3)
+      valibot: 1.6.0(typescript@6.0.3)
       verkit: 0.5.0
     optionalDependencies:
       magicast: 0.5.5
@@ -6629,16 +6638,15 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vite-pwa/workbox-build@8.0.15(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)':
+  '@vite-pwa/workbox-build@https://pkg.pr.new/@vite-pwa/workbox-build@eeca149(magicast@0.5.5)(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.5)':
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      '@vite-pwa/workbox-swkit': 8.0.15
-      '@vite-pwa/workbox-window': 8.0.15
+      '@vite-pwa/workbox-swkit': https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-swkit@eeca149
+      '@vite-pwa/workbox-window': https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-window@eeca149
       magic-string: 1.4.5
-      proper-tags: 2.0.2
-      serialize-javascript: 7.1.4
+      serialize-javascript: 7.1.6
       tinyglobby: 0.2.17
-      valibot: 1.5.0(typescript@6.0.3)
+      valibot: 1.6.0(typescript@6.0.3)
       verkit: 0.5.0
     optionalDependencies:
       magicast: 0.5.5
@@ -6647,11 +6655,19 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vite-pwa/workbox-swkit@8.0.15':
+  '@vite-pwa/workbox-swkit@https://pkg.pr.new/@vite-pwa/workbox-swkit@eeca149':
     dependencies:
       idb: 8.0.4
 
-  '@vite-pwa/workbox-window@8.0.15':
+  '@vite-pwa/workbox-swkit@https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-swkit@eeca149':
+    dependencies:
+      idb: 8.0.4
+
+  '@vite-pwa/workbox-window@https://pkg.pr.new/@vite-pwa/workbox-window@eeca149':
+    dependencies:
+      '@types/trusted-types': 2.0.7
+
+  '@vite-pwa/workbox-window@https://pkg.pr.new/vite-pwa/workbox/@vite-pwa/workbox-window@eeca149':
     dependencies:
       '@types/trusted-types': 2.0.7
 
@@ -7171,6 +7187,18 @@ snapshots:
     optionalDependencies:
       '@devframes/agentic': 1.0.0(crossws@0.4.17)(devframe@1.4.0)
       cac: 7.1.0
+    transitivePeerDependencies:
+      - ocache
+      - srvx
+
+  devframe@1.4.0(cac@7.1.1)(srvx@1.0.8):
+    dependencies:
+      crossws: 0.4.17(srvx@1.0.8)
+      h3: 2.0.8(crossws@0.4.17)
+      nostics: 1.4.0
+      pathe: 2.0.3
+    optionalDependencies:
+      cac: 7.1.1
     transitivePeerDependencies:
       - ocache
       - srvx
@@ -8577,8 +8605,6 @@ snapshots:
 
   progress@2.0.3: {}
 
-  proper-tags@2.0.2: {}
-
   proxy-from-env@1.1.0: {}
 
   publint@0.3.25:
@@ -8718,7 +8744,7 @@ snapshots:
 
   semver@7.8.6: {}
 
-  serialize-javascript@7.1.4: {}
+  serialize-javascript@7.1.6: {}
 
   seroval-plugins@1.6.12(seroval@1.6.12):
     dependencies:
@@ -9073,7 +9099,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  valibot@1.5.0(typescript@6.0.3):
+  valibot@1.6.0(typescript@6.0.3):
     optionalDependencies:
       typescript: 6.0.3
 

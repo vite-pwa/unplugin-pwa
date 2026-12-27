@@ -117,6 +117,12 @@ export function preparePWAContext<
   ctx.build = {
     generateSW: async () => {
       switch (ctx.bundler) {
+        case 'rsbuild':
+          return await import('@vite-pwa/workbox-build/build/rsbuild/generate-sw').then(({
+            generateSW: runGenerateSW,
+          }) => runGenerateSW(
+            ctx.resolvedOptions.generateSW as import('@vite-pwa/workbox-build/build/types').BuildGenerateSWOptions<T>,
+          ))
         case 'vite':
           return await import('@vite-pwa/workbox-build/build/vite/generate-sw').then(({
             generateSW: runGenerateSW,
@@ -140,6 +146,12 @@ export function preparePWAContext<
     },
     buildSW: async () => {
       switch (ctx.bundler) {
+        case 'rsbuild':
+          return await import('@vite-pwa/workbox-build/build/rsbuild/build-sw').then(({
+            buildSW: runBuildSW,
+          }) => runBuildSW(
+            ctx.resolvedOptions.buildSW as BuildSWType<'rsbuild', T>,
+          ))
         case 'vite':
           return await import('@vite-pwa/workbox-build/build/vite/build-sw').then(({
             buildSW: runBuildSW,
@@ -200,6 +212,12 @@ export function preparePWAContext<
     },
     generateSW: async (options) => {
       switch (ctx.bundler) {
+        case 'rsbuild':
+          return await import('@vite-pwa/workbox-build/build/rsbuild/generate-sw').then(({
+            generateSW: runGenerateSW,
+          }) => runGenerateSW(
+            Object.assign({}, ctx.resolvedOptions.generateSW ?? {}, options) as import('@vite-pwa/workbox-build/build/types').BuildGenerateSWOptions<T>,
+          ))
         case 'vite':
           return await import('@vite-pwa/workbox-build/build/vite/generate-sw').then(({
             generateSW: runGenerateSW,
@@ -223,6 +241,12 @@ export function preparePWAContext<
     },
     buildSW: async (options) => {
       switch (ctx.bundler) {
+        case 'rsbuild':
+          return await import('@vite-pwa/workbox-build/build/rsbuild/build-sw').then(({
+            buildSW: runBuildSW,
+          }) => runBuildSW(
+            Object.assign({}, ctx.resolvedOptions.buildSW ?? {}, options) as BuildSWType<'rsbuild', T>,
+          ))
         case 'vite':
           return await import('@vite-pwa/workbox-build/build/vite/build-sw').then(({
             buildSW: runBuildSW,

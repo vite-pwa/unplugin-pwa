@@ -1,5 +1,7 @@
 autoInstallPeers: true
 
+blockExoticSubdeps: false
+
 catalogMode: prefer
 
 # change this once added missing deps
@@ -62,9 +64,9 @@ catalogs:
 
   pwa:
     '@vite-pwa/assets-generator': ^2.0.0
-    '@vite-pwa/workbox-build': ^8.0.15
-    '@vite-pwa/workbox-window': ^8.0.15
-    '@vite-pwa/workbox-swkit': ^8.0.15
+    '@vite-pwa/workbox-build': https://pkg.pr.new/@vite-pwa/workbox-build@eeca149
+    '@vite-pwa/workbox-swkit': https://pkg.pr.new/@vite-pwa/workbox-swkit@eeca149
+    '@vite-pwa/workbox-window': https://pkg.pr.new/@vite-pwa/workbox-window@eeca149
 
   inspector:
     '@iconify-json/mdi': ^1.2.3
