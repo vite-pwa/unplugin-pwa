@@ -282,6 +282,7 @@ export interface VitePWAOptions<
     | Partial<Omit<BuildServiceWorkerOptions<T>, 'swSrc' | 'swType' | 'swDest' | 'minify' | 'maximumFileSizeToCacheInBytes' | 'throwMaximumFileSizeToCacheInBytes' | 'additionalManifestEntries' | 'additionalManifestEntriesGenerator'>> & Pick<InjectManifestOptions, 'swSrc'>
     | Partial<Omit<LegacyBuildServiceWorkerOptions<T>, 'swSrc' | 'swType' | 'swDest' | 'minify' | 'maximumFileSizeToCacheInBytes' | 'throwMaximumFileSizeToCacheInBytes' | 'additionalManifestEntries' | 'additionalManifestEntriesGenerator'>> & Pick<InjectManifestOptions, 'swSrc'>
     | Partial<Omit<RolldownBuildServiceWorkerOptions<T>, 'swSrc' | 'swType' | 'swDest' | 'minify' | 'maximumFileSizeToCacheInBytes' | 'throwMaximumFileSizeToCacheInBytes' | 'additionalManifestEntries' | 'additionalManifestEntriesGenerator'>> & Pick<InjectManifestOptions, 'swSrc'>
+    | Partial<Omit<import('@vite-pwa/workbox-build/build/rsbuild/types').BuildServiceWorkerOptions<T>, 'swSrc' | 'swType' | 'swDest' | 'minify' | 'maximumFileSizeToCacheInBytes' | 'throwMaximumFileSizeToCacheInBytes' | 'additionalManifestEntries' | 'additionalManifestEntriesGenerator'>> & Pick<InjectManifestOptions, 'swSrc'>
   /**
    * The workbox object for `injectManifest` strategy
    */
@@ -406,8 +407,16 @@ export type ResolvedBuildSW<
   S extends Strategy,
   T extends SWType,
 > = S extends 'build-sw'
-  ? NonNullable<Partial<Omit<BuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'> | Partial<Omit<LegacyBuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'> | Partial<Omit<RolldownBuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>>
-  : Partial<Omit<BuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'> | Partial<Omit<LegacyBuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'> | Partial<Omit<RolldownBuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'> | undefined
+  ? NonNullable<Partial<Omit<BuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>
+  | Partial<Omit<LegacyBuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>
+  | Partial<Omit<RolldownBuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>
+  | Partial<Omit<import('@vite-pwa/workbox-build/build/rsbuild/types').BuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>
+  >
+  : Partial<Omit<BuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>
+    | Partial<Omit<LegacyBuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>
+    | Partial<Omit<RolldownBuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>
+    | Partial<Omit<import('@vite-pwa/workbox-build/build/rsbuild/types').BuildServiceWorkerOptions<T>, 'swSrc'>> & Pick<InjectManifestOptions, 'swSrc'>
+    | undefined
 
 export type ResolvedInjectManifest<
   S extends Strategy,
