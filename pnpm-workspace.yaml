@@ -48,7 +48,7 @@ allowBuilds:
 
 catalogs:
   build:
-    tsdown: ^0.23.10
+    tsdown: ^0.23.11
   eslint:
     '@antfu/eslint-config': ^9.5.1
     eslint: ^10.17.0
@@ -69,19 +69,19 @@ catalogs:
   inspector:
     '@iconify-json/mdi': ^1.2.3
     '@iconify-json/svg-spinners': ^1.2.4
-    '@iconify-json/tabler': ^1.2.51
+    '@iconify-json/tabler': ^1.2.53
     '@unocss/reset': ^66.14.0
     '@vitejs/devtools': ^0.7.6
     '@vitejs/devtools-kit': ^0.7.6
     '@vueuse/core': ^14.4.0
-    devframe: ^1.4.0
+    devframe: ^1.5.0
     unocss: ^66.14.0
-    vue-router: ^5.7.1
+    vue-router: ^5.7.6
 
   preact:
     preact: ^10.29.8
   react:
-    '@types/react': ^19.3.3
+    '@types/react': ^19.3.4
     react: ^19.3.1
   solid-js:
     solid-js: 1.9.18
@@ -95,15 +95,15 @@ catalogs:
   utils:
     '@antfu/ni': ^25.0.0
     '@arethetypeswrong/core': ^0.18.5
-    '@playwright/test': 1.66.0
+    '@playwright/test': 1.66.1
     '@rolldown/pluginutils': ^1.1.2
     '@sentry/vite-plugin': ^5.4.1
     hookable: ^6.1.2
-    magic-string: ^1.4.5
+    magic-string: ^1.5.2
     magicast: ^0.5.5
-    playwright-core: 1.66.0
+    playwright-core: 1.66.1
     publint: ^0.3.25
-    rolldown: ~1.5.0
+    rolldown: ~1.5.1
     sirv: ^3.0.2
     taze: 21.1.0
     tinyglobby: ^0.2.17
@@ -113,7 +113,7 @@ catalogs:
     why-is-node-running: 3.2.3
 
   vite:
-    vite: ^8.4.5
+    vite: ^8.4.6
   vite5:
     vite: npm:vite@5.3.6
   vite6:
@@ -130,9 +130,9 @@ catalogs:
   vite-plugin-inspect-ancient:
     vite-plugin-inspect: npm:vite-plugin-inspect@0.7.42
   vue:
-    '@vitejs/plugin-vue': ^6.1.1
-    vue: ^3.5.47
-    vue-tsc: ^3.4.1
+    '@vitejs/plugin-vue': ^6.1.2
+    vue: ^3.5.48
+    vue-tsc: ^3.4.4
 
 minimumReleaseAgeExclude:
   - vite
