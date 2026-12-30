@@ -79,3 +79,11 @@ export function createRspackPWAContext<
 ): PWAPluginContext<'rspack', UserStrategy, T> {
   return createPWAContext('rspack', userOptions)
 }
+export function createRsbuildPWAContext<
+  UserStrategy extends VitePWAStrategy,
+  T extends SWType,
+>(
+  userOptions: Partial<VitePWAOptions<UserStrategy, T>> = {},
+): PWAPluginContext<'rsbuild', UserStrategy, T> {
+  return createPWAContext('rsbuild', userOptions)
+}
